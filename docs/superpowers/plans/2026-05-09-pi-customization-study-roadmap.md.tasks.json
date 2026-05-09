@@ -4,7 +4,7 @@
     {
       "id": 8,
       "subject": "Task 0: Study scaffold and progress index",
-      "status": "pending",
+      "status": "completed",
       "description": "**Goal:** Create docs/study/ tree, template, README index.\n\n```json:metadata\n{\"files\": [\"docs/study/README.md\", \"docs/study/_template.md\"], \"verifyCommand\": \"test -f docs/study/README.md && test -f docs/study/_template.md\", \"acceptanceCriteria\": [\"README lists 16 tasks\", \"Template has 6 sections\", \"Subdirs exist\"]}\n```"
     },
     {
@@ -114,5 +114,5 @@
       "description": "**Goal:** Distill 16 prior tasks into 4-5 named fork decisions with reasoning, ordering, scope. Headline output.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-c-concepts/fork-decisions.md\"], \"verifyCommand\": \"grep -c '^### Decision' docs/study/phase-c-concepts/fork-decisions.md\", \"acceptanceCriteria\": [\"4+ decisions\", \"Ordering rationale\", \"Out of scope\", \"README retrospective\"]}\n```"
     }
   ],
-  "lastUpdated": "2026-05-09T13:30:00Z"
+  "lastUpdated": "2026-05-09T14:11:00Z"
 }
