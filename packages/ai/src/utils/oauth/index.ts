@@ -7,16 +7,15 @@
  * - GitHub Copilot
  */
 
-// Anthropic
-export { anthropicOAuthProvider, loginAnthropic, refreshAnthropicToken } from "./anthropic.js";
 // GitHub Copilot
 export {
 	getGitHubCopilotBaseUrl,
 	githubCopilotOAuthProvider,
 	loginGitHubCopilot,
 	normalizeDomain,
-	refreshGitHubCopilotToken,
-} from "./github-copilot.js";
+} from "../../providers/github-copilot/auth.js";
+// Anthropic
+export { anthropicOAuthProvider, loginAnthropic, refreshAnthropicToken } from "./anthropic.js";
 // OpenAI Codex (ChatGPT OAuth)
 export { loginOpenAICodex, openaiCodexOAuthProvider, refreshOpenAICodexToken } from "./openai-codex.js";
 
@@ -26,8 +25,8 @@ export * from "./types.js";
 // Provider Registry
 // ============================================================================
 
+import { githubCopilotOAuthProvider } from "../../providers/github-copilot/auth.js";
 import { anthropicOAuthProvider } from "./anthropic.js";
-import { githubCopilotOAuthProvider } from "./github-copilot.js";
 import { openaiCodexOAuthProvider } from "./openai-codex.js";
 import type { OAuthCredentials, OAuthProviderId, OAuthProviderInfo, OAuthProviderInterface } from "./types.js";
 

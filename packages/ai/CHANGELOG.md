@@ -2,9 +2,24 @@
 
 ## [Unreleased]
 
+### Breaking Changes
+
+- Removed `refreshGitHubCopilotToken` export from `@earendil-works/pi-ai/oauth`. GitHub Copilot now follows the opencode pattern where the GitHub access token is stored directly as both `refresh` and `access` with `expires: 0` — no second token exchange against `copilot_internal/v2/token` is performed. Callers that imported `refreshGitHubCopilotToken` directly should remove the import; `getOAuthApiKey()` and the standard provider login flow continue to work transparently.
+
+### Added
+
+- Added GitHub Copilot Enterprise support by switching to opencode's officially registered Client ID (`Ov23li8tweQw6odWQebz`) and enabling Enterprise base URL routing (`copilot-api.{domain}` for Enterprise, `api.githubcopilot.com` for github.com). This unblocks usage in corporate networks that block the previous VS Code Client ID.
+- Added dynamic model discovery for GitHub Copilot via the `/models` API with Zod schema validation, 5-minute in-memory caching, and automatic fallback to the static `models.generated.ts` registry on failure. New models become available as soon as they are activated for the user's Copilot subscription, without requiring a Pi release.
+- Added `buildCopilotRequestHeaders` and `applyCopilotCompat` helpers under `providers/github-copilot/` consolidating the Copilot-specific Authorization injection, `x-initiator`, `Copilot-Vision-Request`, and `anthropic-beta: interleaved-thinking-2025-05-14` header logic that was previously inlined across `anthropic.ts`, `openai-responses.ts`, and `openai-completions.ts`.
+
 ### Fixed
 
 - Fixed OpenAI Responses requests for models that support disabling reasoning to send `reasoning.effort: "none"` when thinking is off.
+- Fixed GitHub Copilot agent-vs-user initiator detection to correctly classify user messages whose only content is a tool result (empty text) as `x-initiator: agent` instead of `user`, matching opencode's behavior.
+
+### Changed
+
+- Reorganized GitHub Copilot provider modules under `packages/ai/src/providers/github-copilot/` (`auth.ts`, `models.ts`, `headers.ts`, `compat.ts`). Removed `providers/github-copilot-headers.ts` and `utils/oauth/github-copilot.ts`; OAuth provider re-exports are unchanged in `utils/oauth/index.ts`.
 
 ## [0.74.0] - 2026-05-07
 
