@@ -76,7 +76,7 @@ describe("Copilot Claude via Anthropic Messages", () => {
 		expect(headers["Copilot-Integration-Id"]).toBe("vscode-chat");
 
 		// Dynamic headers
-		expect(headers["X-Initiator"]).toBe("user");
+		expect(headers["x-initiator"]).toBe("user");
 		expect(headers["Openai-Intent"]).toBe("conversation-edits");
 
 		// No fine-grained-tool-streaming (Copilot doesn't support it)
