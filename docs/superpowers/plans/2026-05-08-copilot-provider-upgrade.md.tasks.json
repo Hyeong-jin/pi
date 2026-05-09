@@ -1,0 +1,44 @@
+{
+  "planPath": "docs/superpowers/plans/2026-05-08-copilot-provider-upgrade.md",
+  "tasks": [
+    {
+      "id": 2,
+      "subject": "Task 1: github-copilot/auth.ts — OAuth Device Code Flow",
+      "status": "completed",
+      "description": "**Goal:** opencode의 공식 Client ID(Ov23li8tweQw6odWQebz)를 사용한 Device Code Flow 구현. 2차 토큰 교환 제거, enableAllGitHubCopilotModels 제거.\n\n**Files:**\n- Create: `packages/ai/src/providers/github-copilot/auth.ts`\n- Modify: `packages/ai/src/utils/oauth/index.ts`\n- Test: `packages/ai/test/github-copilot-auth.test.ts`\n\n```json:metadata\n{\"files\": [\"packages/ai/src/providers/github-copilot/auth.ts\", \"packages/ai/src/utils/oauth/index.ts\", \"packages/ai/test/github-copilot-auth.test.ts\"], \"verifyCommand\": \"cd packages/ai && npx vitest run test/github-copilot-auth.test.ts\", \"acceptanceCriteria\": [\"Client ID changed to Ov23li8tweQw6odWQebz\", \"2nd token exchange removed\", \"expires: 0 pattern\", \"Enterprise base URL correct\", \"OAuthProviderInterface compliant\"]}\n```"
+    },
+    {
+      "id": 3,
+      "subject": "Task 2: github-copilot/models.ts — Dynamic Model Discovery",
+      "status": "completed",
+      "description": "**Goal:** Copilot /models API 동적 디스커버리 + Zod 검증 + 인메모리 캐시(TTL 5분) + 폴백\n\n**Files:**\n- Create: `packages/ai/src/providers/github-copilot/models.ts`\n- Test: `packages/ai/test/github-copilot-models-discovery.test.ts`\n\n```json:metadata\n{\"files\": [\"packages/ai/src/providers/github-copilot/models.ts\", \"packages/ai/test/github-copilot-models-discovery.test.ts\"], \"verifyCommand\": \"cd packages/ai && npx vitest run test/github-copilot-models-discovery.test.ts\", \"acceptanceCriteria\": [\"5s timeout on /models\", \"Zod schema validation\", \"Filter by model_picker_enabled and policy.state\", \"Pi Model type conversion\", \"5min cache TTL\", \"Fallback to static models\"]}\n```"
+    },
+    {
+      "id": 4,
+      "subject": "Task 3: github-copilot/headers.ts — Dynamic Request Headers",
+      "status": "completed",
+      "description": "**Goal:** opencode의 요청 헤더 주입 로직을 Pi Message 타입에 맞게 포팅\n\n**Files:**\n- Create: `packages/ai/src/providers/github-copilot/headers.ts`\n- Test: `packages/ai/test/github-copilot-headers.test.ts`\n\n```json:metadata\n{\"files\": [\"packages/ai/src/providers/github-copilot/headers.ts\", \"packages/ai/test/github-copilot-headers.test.ts\"], \"verifyCommand\": \"cd packages/ai && npx vitest run test/github-copilot-headers.test.ts\", \"acceptanceCriteria\": [\"Authorization bearer token\", \"x-initiator detection\", \"Openai-Intent header\", \"Vision request header\", \"anthropic-beta for Anthropic only\"]}\n```"
+    },
+    {
+      "id": 5,
+      "subject": "Task 4: github-copilot/compat.ts — Copilot Compatibility",
+      "status": "completed",
+      "description": "**Goal:** GPT maxOutputTokens 제거, Anthropic toolStreaming 비활성화\n\n**Files:**\n- Create: `packages/ai/src/providers/github-copilot/compat.ts`\n- Test: `packages/ai/test/github-copilot-compat.test.ts`\n\n```json:metadata\n{\"files\": [\"packages/ai/src/providers/github-copilot/compat.ts\", \"packages/ai/test/github-copilot-compat.test.ts\"], \"verifyCommand\": \"cd packages/ai && npx vitest run test/github-copilot-compat.test.ts\", \"acceptanceCriteria\": [\"GPT maxOutputTokens removed\", \"Anthropic toolStreaming disabled\", \"Non-Copilot unchanged\"]}\n```"
+    },
+    {
+      "id": 6,
+      "subject": "Task 5: 기존 프로바이더 정리 + 통합",
+      "status": "completed",
+      "blockedBy": [2, 3, 4, 5],
+      "description": "**Goal:** openai-responses.ts, anthropic.ts의 Copilot 인라인 분기를 새 모듈로 교체. 기존 파일 제거.\n\n**Files:**\n- Modify: `packages/ai/src/providers/openai-responses.ts`\n- Modify: `packages/ai/src/providers/anthropic.ts`\n- Delete: `packages/ai/src/providers/github-copilot-headers.ts`\n- Delete: `packages/ai/src/utils/oauth/github-copilot.ts`\n\n```json:metadata\n{\"files\": [\"packages/ai/src/providers/openai-responses.ts\", \"packages/ai/src/providers/anthropic.ts\"], \"verifyCommand\": \"cd packages/ai && npx vitest run\", \"acceptanceCriteria\": [\"Import paths updated\", \"Old files deleted\", \"All tests pass\"]}\n```"
+    },
+    {
+      "id": 7,
+      "subject": "Task 6: E2E 검증 — Enterprise 환경 로그인 및 API 호출",
+      "status": "pending",
+      "blockedBy": [6],
+      "description": "**Goal:** 회사 Enterprise 환경에서 실제 로그인, 모델 디스커버리, Claude/GPT 대화, Vision 수동 테스트\n\n```json:metadata\n{\"files\": [], \"verifyCommand\": \"manual\", \"acceptanceCriteria\": [\"Enterprise login works\", \"Dynamic model list shown\", \"Claude conversation works\", \"GPT conversation works\", \"Vision works\"]}\n```\n\n**Note:** 사용자가 회사 네트워크에서 직접 수행해야 하는 수동 검증 작업."
+    }
+  ],
+  "lastUpdated": "2026-05-09T12:58:00Z"
+}

@@ -1,0 +1,118 @@
+{
+  "planPath": "docs/superpowers/plans/2026-05-09-pi-customization-study-roadmap.md",
+  "tasks": [
+    {
+      "id": 8,
+      "subject": "Task 0: Study scaffold and progress index",
+      "status": "pending",
+      "description": "**Goal:** Create docs/study/ tree, template, README index.\n\n```json:metadata\n{\"files\": [\"docs/study/README.md\", \"docs/study/_template.md\"], \"verifyCommand\": \"test -f docs/study/README.md && test -f docs/study/_template.md\", \"acceptanceCriteria\": [\"README lists 16 tasks\", \"Template has 6 sections\", \"Subdirs exist\"]}\n```"
+    },
+    {
+      "id": 9,
+      "subject": "Task 1: Stop 1 — CLI Input",
+      "status": "pending",
+      "blockedBy": [8],
+      "description": "**Goal:** Understand keyboard-input-to-message conversion.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-b-flow/stop-01-cli-input.md\"], \"verifyCommand\": \"grep -c '^##' docs/study/phase-b-flow/stop-01-cli-input.md\", \"acceptanceCriteria\": [\"Note answers 3 questions\", \"3+ citations\", \"Experiment captured\", \"README updated\"]}\n```"
+    },
+    {
+      "id": 10,
+      "subject": "Task 2: Stop 2 — Agent Loop",
+      "status": "pending",
+      "description": "**Goal:** Understand a turn and tool-call cycling.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-b-flow/stop-02-agent-loop.md\"], \"verifyCommand\": \"grep -c '^##' docs/study/phase-b-flow/stop-02-agent-loop.md\", \"acceptanceCriteria\": [\"Loop exit described\", \"Turn sequence\", \"Per-turn vs persistent data\", \"Trace captured\"]}\n```"
+    },
+    {
+      "id": 11,
+      "subject": "Task 3: Stop 3 — Context Building",
+      "status": "pending",
+      "description": "**Goal:** Understand system+tools+history assembly.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-b-flow/stop-03-context-building.md\"], \"verifyCommand\": \"jq . docs/study/experiments/task-03/captured-context.json | head -5\", \"acceptanceCriteria\": [\"Tool schema format\", \"Stable vs rebuilt fields\", \"Context JSON captured\"]}\n```"
+    },
+    {
+      "id": 12,
+      "subject": "Task 4: Stop 4 — LLM Call",
+      "status": "pending",
+      "description": "**Goal:** Provider selection and message wire-format transform.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-b-flow/stop-04-llm-call.md\"], \"verifyCommand\": \"jq '.model' docs/study/experiments/task-04/captured-request.json\", \"acceptanceCriteria\": [\"Registry trace\", \"Transform documented\", \"Wire request captured\"]}\n```"
+    },
+    {
+      "id": 13,
+      "subject": "Task 5: Stop 5 — Streaming",
+      "status": "pending",
+      "description": "**Goal:** SSE → AssistantMessageEvent → UI propagation.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-b-flow/stop-05-streaming.md\"], \"verifyCommand\": \"wc -l docs/study/experiments/task-05/event-trace.txt\", \"acceptanceCriteria\": [\"All event types\", \"Backpressure noted\", \"Sequence captured\"]}\n```"
+    },
+    {
+      "id": 14,
+      "subject": "Task 6: Stop 6 — Tool Execution + Safety",
+      "status": "pending",
+      "description": "**Goal:** Tool dispatch, result routing, safety gates.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-b-flow/stop-06-tool-execution.md\"], \"verifyCommand\": \"grep -c '^- ' docs/study/phase-b-flow/stop-06-tool-execution.md\", \"acceptanceCriteria\": [\"Tool catalog\", \"Safety model\", \"End-to-end trace\"]}\n```"
+    },
+    {
+      "id": 15,
+      "subject": "Task 7: Stop 7 — Multi-turn Exit",
+      "status": "pending",
+      "description": "**Goal:** Loop termination and stop_reason handling.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-b-flow/stop-07-multiturn-exit.md\"], \"verifyCommand\": \"grep -c '^|' docs/study/phase-b-flow/stop-07-multiturn-exit.md\", \"acceptanceCriteria\": [\"All StopReasons\", \"UX matrix\", \"3+ triggered\"]}\n```"
+    },
+    {
+      "id": 16,
+      "subject": "Task 8: Phase B Synthesis — Full Flow Diagram",
+      "status": "pending",
+      "blockedBy": [9, 10, 11, 12, 13, 14, 15],
+      "description": "**Goal:** End-to-end mermaid diagram + narrative.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-b-flow/full-flow-diagram.mmd\", \"docs/study/phase-b-flow/full-flow-diagram.md\"], \"verifyCommand\": \"grep -c 'participant' docs/study/phase-b-flow/full-flow-diagram.mmd\", \"acceptanceCriteria\": [\"5+ participants\", \"Both paths\", \"All Stops cited\"]}\n```"
+    },
+    {
+      "id": 17,
+      "subject": "Task 9: Phase A — packages/ai extras",
+      "status": "pending",
+      "description": "**Goal:** Cover transform-messages, oauth (non-Copilot), models registry.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-a-layers/package-ai-extras.md\"], \"verifyCommand\": \"grep -c '^##' docs/study/phase-a-layers/package-ai-extras.md\", \"acceptanceCriteria\": [\"OAuth contract\", \"Transform logic\", \"Models source\", \"Fake provider\"]}\n```"
+    },
+    {
+      "id": 18,
+      "subject": "Task 10: Phase A — packages/agent",
+      "status": "pending",
+      "description": "**Goal:** Read packages/agent end-to-end.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-a-layers/package-agent.md\"], \"verifyCommand\": \"grep -c '^- ' docs/study/phase-a-layers/package-agent.md\", \"acceptanceCriteria\": [\"5+ exports listed\", \"Interface vs extension\", \"Non-coding viability\"]}\n```"
+    },
+    {
+      "id": 19,
+      "subject": "Task 11: Phase A — packages/coding-agent",
+      "status": "pending",
+      "description": "**Goal:** Tool catalog, slash commands, session, prompts.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-a-layers/package-coding-agent.md\", \"docs/study/experiments/task-11/tool-catalog.md\"], \"verifyCommand\": \"grep -c '^|' docs/study/experiments/task-11/tool-catalog.md\", \"acceptanceCriteria\": [\"8+ tool rows\", \"Commands documented\", \"Session documented\", \"3+ fork candidates\"]}\n```"
+    },
+    {
+      "id": 20,
+      "subject": "Task 12: Phase A — packages/tui and packages/web-ui",
+      "status": "pending",
+      "description": "**Goal:** Compare two UI layers; pick fork target.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-a-layers/package-tui-and-web-ui.md\"], \"verifyCommand\": \"grep -c '^|' docs/study/phase-a-layers/package-tui-and-web-ui.md\", \"acceptanceCriteria\": [\"4+ row comparison\", \"Event consumption\", \"Fork target\"]}\n```"
+    },
+    {
+      "id": 21,
+      "subject": "Task 13: Phase A Synthesis — Hand-drawn Dependency Graph",
+      "status": "pending",
+      "blockedBy": [17, 18, 19, 20],
+      "description": "**Goal:** Draw mental-model graph FIRST, then diff vs graphify.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-a-layers/dependency-graph.mmd\", \"docs/study/phase-a-layers/dependency-graph.md\"], \"verifyCommand\": \"wc -l docs/study/phase-a-layers/dependency-graph.mmd\", \"acceptanceCriteria\": [\"8+ nodes\", \"2+ corrections\", \"Phase A done\"]}\n```"
+    },
+    {
+      "id": 22,
+      "subject": "Task 14: Phase C — Tool Design Comparison",
+      "status": "pending",
+      "description": "**Goal:** Pi vs Claude Code vs opencode tool design; commit preferences.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-c-concepts/tool-design.md\"], \"verifyCommand\": \"grep -c '^|' docs/study/phase-c-concepts/tool-design.md\", \"acceptanceCriteria\": [\"8+ comparison rows\", \"Design axes\", \"Explicit preferences\"]}\n```"
+    },
+    {
+      "id": 23,
+      "subject": "Task 15: Phase C — Skill / Subagent System Comparison",
+      "status": "pending",
+      "description": "**Goal:** Decide whether fork adopts Claude Code's Skill/Subagent patterns.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-c-concepts/skill-system.md\"], \"verifyCommand\": \"grep -E '^## (Claude Code Skill|Claude Code Subagent|Design options|My choice)' docs/study/phase-c-concepts/skill-system.md | wc -l\", \"acceptanceCriteria\": [\"Skill explained\", \"Subagent explained\", \"4 options\", \"Choice committed\"]}\n```"
+    },
+    {
+      "id": 24,
+      "subject": "Task 16: Phase C — Context / Memory Comparison",
+      "status": "pending",
+      "description": "**Goal:** Compare context strategies; map desired behaviors to implementation source.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-c-concepts/context-memory.md\"], \"verifyCommand\": \"grep -c '^|' docs/study/phase-c-concepts/context-memory.md\", \"acceptanceCriteria\": [\"Comparison table\", \"3-5 behaviors\", \"Implementation source mapped\"]}\n```"
+    },
+    {
+      "id": 25,
+      "subject": "Task 17: Phase C — Fork Decisions Synthesis",
+      "status": "pending",
+      "blockedBy": [22, 23, 24],
+      "description": "**Goal:** Distill 16 prior tasks into 4-5 named fork decisions with reasoning, ordering, scope. Headline output.\n\n```json:metadata\n{\"files\": [\"docs/study/phase-c-concepts/fork-decisions.md\"], \"verifyCommand\": \"grep -c '^### Decision' docs/study/phase-c-concepts/fork-decisions.md\", \"acceptanceCriteria\": [\"4+ decisions\", \"Ordering rationale\", \"Out of scope\", \"README retrospective\"]}\n```"
+    }
+  ],
+  "lastUpdated": "2026-05-09T13:30:00Z"
+}
