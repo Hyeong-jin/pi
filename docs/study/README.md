@@ -5,14 +5,22 @@ Roadmap: 3-phase blended curriculum (B → A → C), ~10-12 weeks.
 - Spec: [../superpowers/specs/2026-05-09-pi-customization-study-roadmap-design.md](../superpowers/specs/2026-05-09-pi-customization-study-roadmap-design.md)
 - Plan: [../superpowers/plans/2026-05-09-pi-customization-study-roadmap.md](../superpowers/plans/2026-05-09-pi-customization-study-roadmap.md)
 
+## Quick Reference
+
+모듈별 빠른 참조 시트 — 학습 중 특정 모듈 구조를 빠르게 확인할 때 사용.
+
+- [Module Index](module-index/README.md) — 18개 모듈 시트 (각 50-80줄)
+- Phase A 학습 전에 해당 패키지 시트를 미리 읽으면 컨텍스트 절약
+- 예: Task 10 (agent package) 학습 전 → `module-index/agent-core.md` 먼저 Read
+
 ## Status
 
 ### Phase B — Flow-Driven (Week 1-4)
 
 - [x] Task 0: Study scaffold and progress index
-- [ ] Task 1: Stop 1 — CLI Input → `phase-b-flow/stop-01-cli-input.md`
-- [ ] Task 2: Stop 2 — Agent Loop → `phase-b-flow/stop-02-agent-loop.md`
-- [ ] Task 3: Stop 3 — Context Building → `phase-b-flow/stop-03-context-building.md`
+- [x] Task 1: Stop 1 — CLI Input → `phase-b-flow/stop-01-cli-input.md`
+- [x] Task 2: Stop 2 — Agent Loop → `phase-b-flow/stop-02-agent-loop.md` (2a/2b/2c로 분할)
+- [x] Task 3: Stop 3 — Context Building → `phase-b-flow/stop-03-context-building.md`
 - [ ] Task 4: Stop 4 — LLM Call → `phase-b-flow/stop-04-llm-call.md`
 - [ ] Task 5: Stop 5 — Streaming → `phase-b-flow/stop-05-streaming.md`
 - [ ] Task 6: Stop 6 — Tool Execution + Safety → `phase-b-flow/stop-06-tool-execution.md`
