@@ -13,6 +13,17 @@ Roadmap: 3-phase blended curriculum (B → A → C), ~10-12 weeks.
 - Phase A 학습 전에 해당 패키지 시트를 미리 읽으면 컨텍스트 절약
 - 예: Task 10 (agent package) 학습 전 → `module-index/agent-core.md` 먼저 Read
 
+## 학습 보조 스킬
+
+학습 진행 시 일관된 흐름 유지를 위해 `pi-study` 스킬 사용:
+- 위치: `.claude/skills/pi-study/SKILL.md`
+- 활성화: "Stop N", "다음 학습", "Phase A/B/C", `docs/study/` 언급 시 자동
+- 강제 사이클: 진입 점검 → 자료 수집(codemap→module-index→graphify) → 학습 보고 → Q&A → 노트 작성
+
+## 세션 로그
+
+- [SESSION-2026-05-09.md](SESSION-2026-05-09.md) — Stop 3 완료, 학습 방법론 재정립
+
 ## Status
 
 ### Phase B — Flow-Driven (Week 1-4)

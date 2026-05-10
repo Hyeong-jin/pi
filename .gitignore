@@ -16,7 +16,10 @@ packages/*/dist-firefox/
 .vscode/
 .zed/
 .idea/
-.claude/
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/pi-study/
 *.swp
 *.swo
 *~
